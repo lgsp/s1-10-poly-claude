@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polynômes & Fractions Rationnelles — MPSI · MP2I</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Fira+Code:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&display=swap" rel="stylesheet">
+
+<script src="mathjax.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="mj-veil"><div class="veil-ring"></div></div>
+
+<!-- SIDE DOTS -->
+<nav class="side-toc" id="sdots">
+  <div class="sd" data-sec="anneau"  data-lbl="Anneau K[X]"></div>
+  <div class="sd" data-sec="div"     data-lbl="Divisibilité"></div>
+  <div class="sd" data-sec="racines" data-lbl="Racines"></div>
+  <div class="sd" data-sec="deriv"   data-lbl="Dérivation"></div>
+  <div class="sd" data-sec="arith"   data-lbl="Arithmétique"></div>
+  <div class="sd" data-sec="irred"   data-lbl="Irréductibles"></div>
+  <div class="sd" data-sec="lagrange" data-lbl="Lagrange"></div>
+  <div class="sd" data-sec="frac"    data-lbl="Fractions rat."></div>
+  <div class="sd" data-sec="qcm"     data-lbl="S'entraîner"></div>
+</nav>
+
+<!-- TOP NAV -->
+<nav>
+  <div class="nav-brand">MPSI · MP2I — Section 10</div>
+  <ul class="nav-tabs">
+    <li><a href="#anneau">01 Anneau K[X]</a></li>
+    <li><a href="#div">02 Division</a></li>
+    <li><a href="#racines">03 Racines</a></li>
+    <li><a href="#deriv">04 Dérivation</a></li>
+    <li><a href="#arith">05 Arithmétique</a></li>
+    <li><a href="#irred">06 Irréductibles</a></li>
+    <li><a href="#lagrange">07 Lagrange</a></li>
+    <li><a href="#frac">08 Fractions rat.</a></li>
+    <li><a href="#qcm">09 S'entraîner</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="fi">
+  <div class="badge">Premier semestre · Section 10 · Pages 19–20</div>
+  <h1><em>Polynômes</em><br>&amp; Fractions Rationnelles</h1>
+  <p class="hero-desc">
+    Anneau \(K[X]\), divisibilité euclidienne, racines et multiplicités, dérivation formelle,
+    arithmétique dans \(K[X]\), polynômes irréductibles, interpolation de Lagrange,
+    corps \(K(X)\) et décomposition en éléments simples.
+  </p>
+  <div class="hero-meta">
+    <div class="hm"><span>◈</span> Programme officiel CPGE 2021</div>
+    <div class="hm"><span>◈</span> K = ℝ ou ℂ</div>
+    <div class="hm"><span>◈</span> MathJax · LaTeX</div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════════════════════════
+  01 — ANNEAU K[X]
+  ══════════════════════════════════ -->
+<section id="anneau" class="sec fi">
+  <div class="sec-hd">
+    <div class="sec-num">01 — a</div>
+    <h2>Anneau des polynômes \(K[X]\)</h2>
+  </div>
+
+  <div class="def" data-t="Définition">
+    <p>
+      \(K[X]\) désigne l'anneau des polynômes à une indéterminée \(X\) à coefficients dans le corps \(K\).
+      Un polynôme s'écrit \(P = a_n X^n + a_{n-1}X^{n-1} + \cdots + a_1 X + a_0 = \sum_{k=0}^n a_k X^k\).
+      La <strong>construction</strong> de \(K[X]\) est hors programme.
+    </p>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>Degré et coefficients</h3>
+      <table class="mtab">
+        <tbody>
+          <tr><td>\(\deg P\)</td><td>Plus grand exposant à coefficient non nul</td></tr>
+          <tr><td>Coefficient dominant</td><td>Coefficient de \(X^{\deg P}\)</td></tr>
+          <tr><td>Polynôme unitaire</td><td>Coefficient dominant \(= 1\)</td></tr>
+          <tr><td>\(K_n[X]\)</td><td>Polynômes de degré \(\le n\) — espace vectoriel de dim. \(n+1\)</td></tr>
+          <tr><td>\(\deg(PQ)\)</td><td>\(= \deg P + \deg Q\) — \(K[X]\) est intègre</td></tr>
+          <tr><td>\(\deg(P+Q)\)</td><td>\(\le \max(\deg P, \deg Q)\)</td></tr>
+        </tbody>
+      </table>
+      <div class="prog-note">
+        L'anneau \(K[X]\) est <strong>intègre</strong> : \(PQ = 0 \Rightarrow P = 0\) ou \(Q = 0\). On en déduit la règle des degrés \(\deg(PQ) = \deg P + \deg Q\).
+      </div>
+    </div>
+    <div>
+      <h3>Structure algébrique</h3>
+      <div class="prop" data-t="Propriété">
+        <p>\((K[X],+,\times)\) est un anneau commutatif intègre. Ses inversibles sont exactement les polynômes constants non nuls (les éléments de \(K^*\)).</p>
+      </div>
+      <h3>Composition</h3>
+      <div class="def" data-t="Définition">
+        <p>
+          Pour \(P, Q \in K[X]\), la <strong>composée</strong> \(P \circ Q = P(Q(X))\) est obtenue en substituant \(Q\) à \(X\) dans \(P\). Si \(\deg P = n\) et \(Q \not\equiv c\), alors \(\deg(P\circ Q) = n\cdot\deg Q\).
+        </p>
+      </div>
+      <h3>Base canonique et notations</h3>
+      <div class="notation-area">
+        <span class="pill">\((1, X, X^2, \ldots, X^n)\) base de \(K_n[X]\)</span>
+        <span class="pill">\(\deg(\lambda) = 0\), \(\lambda \in K^*\)</span>
+        <span class="pill">\(\deg(0) = -\infty\) (convention)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTIL POLYNÔME INTERACTIF -->
+  <div class="tool">
+    <div class="tool-hd">Outil — Opérations sur les polynômes</div>
+    <div class="field-row">
+      <label class="fl">P(X) = <input class="fi" id="pA" value="X^3 - 6X^2 + 11X - 6" placeholder="ex: X^3 - 2X + 1"></label>
+    </div>
+    <div class="field-row">
+      <label class="fl">Q(X) = <input class="fi" id="pB" value="X^2 - 3X + 2" placeholder="ex: X^2 - 1"></label>
+    </div>
+    <div>
+      <button class="btn" onclick="polyOp('add')">P + Q</button>
+      <button class="btn" onclick="polyOp('sub')">P − Q</button>
+      <button class="btn" onclick="polyOp('mul')">P × Q</button>
+      <button class="btn btn-a" onclick="polyOp('degP')">deg(P)</button>
+      <button class="btn btn-a" onclick="polyOp('evalP')">Évaluer P(a)</button>
+      <input class="fi" id="evalAt" value="2" style="width:70px" placeholder="a =">
+    </div>
+    <div class="res" id="polyRes"><span class="rl">Résultat</span>— choisir une opération</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  02 — DIVISIBILITÉ & DIVISION EUCLIDIENNE
+  ══════════════════════════════════ -->
+<section id="div" class="sec fi">
+  <div class="sec-hd">
+    <div class="sec-num">02 — b</div>
+    <h2>Divisibilité &amp; division euclidienne</h2>
+  </div>
+
+  <div class="def" data-t="Définition">
+    <p>
+      \(A\) divise \(B\) dans \(K[X]\) (noté \(A \mid B\)) s'il existe \(Q \in K[X]\) tel que \(B = AQ\).
+      Deux polynômes sont <strong>associés</strong> si chacun divise l'autre, i.e. si leur quotient est une constante non nulle.
+    </p>
+  </div>
+
+  <div class="thm" data-t="Théorème — Division euclidienne">
+    <p>
+      Pour tout \(A \in K[X]\) et \(B \in K[X]\setminus\{0\}\), il existe un unique couple \((Q, R) \in K[X]^2\) tel que :
+      \[A = BQ + R \quad \text{avec } \deg R < \deg B\]
+      \(Q\) est le <strong>quotient</strong> et \(R\) le <strong>reste</strong> de la division de \(A\) par \(B\).
+    </p>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>Algorithme de la division</h3>
+      <ul class="slist">
+        <li>Repérer le terme de plus haut degré de A et de B.</li>
+        <li>Diviser les termes dominants pour obtenir le prochain terme de Q.</li>
+        <li>Soustraire : \(A \leftarrow A - (\text{terme}) \times B\).</li>
+        <li>Recommencer jusqu'à \(\deg(\text{reste}) < \deg B\).</li>
+      </ul>
+      <div class="prog-note">
+        La méthode de Horner (schéma de Horner) permet d'évaluer efficacement un polynôme en un point et de calculer le reste de la division par \(X - a\).
+      </div>
+    </div>
+    <div>
+      <h3>Propriétés clés</h3>
+      <table class="mtab">
+        <tbody>
+          <tr><td>\(A \mid B\) et \(B \mid A\)</td><td>\(\Leftrightarrow\) \(A\) et \(B\) sont associés</td></tr>
+          <tr><td>\(B \mid A\) et \(B \mid C\)</td><td>\(\Rightarrow B \mid \lambda A + \mu C\)</td></tr>
+          <tr><td>\(A \mid B\) et \(\deg A = \deg B\)</td><td>\(\Rightarrow A\) et \(B\) sont associés</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <!-- OUTIL DIVISION EUCLIDIENNE -->
+  <div class="tool">
+    <div class="tool-hd">Outil — Division euclidienne et schéma de Horner</div>
+    <div class="tabs" id="div-tabs">
+      <button class="tbtn act" onclick="divTab('euclid')">Division euclidienne</button>
+      <button class="tbtn" onclick="divTab('horner')">Schéma de Horner</button>
+    </div>
+
+    <!-- EUCLIDEAN -->
+    <div id="dt-euclid" class="tpane act" style="background:var(--bg3);border-top:none">
+      <div class="field-row">
+        <label class="fl">A(X) = <input class="fi" id="dA" value="X^4 - 5X^2 + 4"></label>
+      </div>
+      <div class="field-row">
+        <label class="fl">B(X) = <input class="fi" id="dB" value="X^2 - 1"></label>
+      </div>
+      <button class="btn" onclick="doEuclid()">Diviser A par B</button>
+      <div class="res" id="euclidRes"><span class="rl">Résultat</span>A = B·Q + R</div>
+    </div>
+
+    <!-- HORNER -->
+    <div id="dt-horner" class="tpane" style="background:var(--bg3);border-top:none">
+      <p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem;">
+        Le schéma de Horner évalue \(P(a)\) et donne le quotient de la division de \(P\) par \((X-a)\).
+      </p>
+      <div class="field-row">
+        <label class="fl">P(X) = <input class="fi" id="hP" value="2X^3 - 3X^2 + X - 5"></label>
+      </div>
+      <div class="field-row">
+        <label class="fl">a = <input class="fi" id="hA" value="2" style="width:80px"></label>
+      </div>
+      <button class="btn" onclick="doHorner()">Calculer P(a) et Q(X)</button>
+      <div id="hornerSteps" style="margin-top:1rem;overflow-x:auto"></div>
+      <div class="res" id="hornerRes"><span class="rl">Résultat</span>P(a) et P(X)/(X-a)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  03 — FONCTIONS POLYNOMIALES & RACINES
+  ══════════════════════════════════ -->
+<section id="racines" class="sec fi">
+  <div class="sec-hd">
+    <div class="sec-num">03 — c</div>
+    <h2>Fonctions polynomiales &amp; Racines</h2>
+  </div>
+
+  <div class="two">
+    <div>
+      <div class="def" data-t="Définition">
+        <p>
+          \(a \in K\) est une <strong>racine</strong> (ou zéro) de \(P \in K[X]\) si \(P(a)=0\).
+          <br><br>
+          \(a\) est racine de \(P \Leftrightarrow (X-a) \mid P\).
+        </p>
+      </div>
+
+      <div class="thm" data-t="Théorème — Nombre de racines">
+        <p>
+          Un polynôme non nul de degré \(n\) admet <strong>au plus \(n\) racines</strong> dans \(K\).
+          <br>
+          Corollaire : si \(P\) et \(Q\) coïncident en plus de \(\max(\deg P, \deg Q)\) points, alors \(P = Q\).
+        </p>
+      </div>
+
+      <div class="def" data-t="Définition — Multiplicité">
+        <p>
+          \(a\) est racine de multiplicité \(m \ge 1\) de \(P\) si \((X-a)^m \mid P\) mais \((X-a)^{m+1} \nmid P\).
+          On dit que \(a\) est racine <em>simple</em> si \(m=1\), <em>double</em> si \(m=2\), etc.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <h3>Formules de Viète</h3>
+      <div class="prop" data-t="Proposition">
+        <p>
+          Si \(P = a_n(X - r_1)(X-r_2)\cdots(X-r_n)\) est scindé sur \(K\) :
+          \[\sum_{i} r_i = -\frac{a_{n-1}}{a_n}, \quad \prod_{i} r_i = (-1)^n \frac{a_0}{a_n}\]
+          Les formules pour les \(\sum_{i<j} r_i r_j\), etc. doivent être <em>retrouvées rapidement</em>.
+        </p>
+      </div>
+      <h3>Polynôme scindé</h3>
+      <div class="def" data-t="Définition">
+        <p>
+          \(P \in K[X]\) est <strong>scindé</strong> sur \(K\) si toutes ses racines sont dans \(K\), i.e.
+          \(P = a_n\prod_{i=1}^n(X-r_i)\) avec \(r_i \in K\).
+        </p>
+      </div>
+      <div class="prog-note">
+        La méthode de Horner permet l'<strong>évaluation polynomiale</strong> efficace (en \(n\) multiplications). Elle sera réutilisée pour détecter les racines et factoriser.
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary>Exemple — Trouver les racines et factoriser \(P = X^3 - 6X^2 + 11X - 6\)</summary>
+    <div>
+      <p>On cherche des racines entières parmi les diviseurs de \(-6\) : \(\{\pm 1, \pm 2, \pm 3, \pm 6\}\).</p>
+      <p style="margin-top:.6rem">\(P(1) = 1 - 6 + 11 - 6 = 0\) ✓ donc \((X-1) \mid P\).</p>
+      <p>Division par \((X-1)\) : \(P = (X-1)(X^2-5X+6)\).</p>
+      <p>Discriminant de \(X^2-5X+6\) : \(\Delta = 25-24 = 1\), racines \(2\) et \(3\).</p>
+      <p style="margin-top:.6rem">Donc \(P = (X-1)(X-2)(X-3)\). Formules de Viète : \(1+2+3=6=-(-6)/1\) ✓, \(1\cdot2\cdot3=6=(-1)^3\cdot(-6)/1\) ✓</p>
+    </div>
+  </details>
+
+  <!-- OUTIL RACINES -->
+  <div class="tool">
+    <div class="tool-hd">Outil — Recherche de racines rationnelles</div>
+    <p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem;">
+      Pour \(P \in \mathbb{Z}[X]\), les racines rationnelles \(p/q\) (irréductible) vérifient \(p \mid a_0\) et \(q \mid a_n\).
+    </p>
+    <div class="field-row">
+      <label class="fl">P(X) = <input class="fi" id="rootP" value="X^3 - 6X^2 + 11X - 6"></label>
+    </div>
+    <button class="btn" onclick="findRoots()">Chercher les racines rationnelles</button>
+    <button class="btn btn-a" onclick="drawPoly()">Tracer le graphe</button>
+    <div class="res" id="rootRes"><span class="rl">Racines rationnelles</span>— résultat ici</div>
+    <canvas id="poly-canvas"></canvas>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  04 — DÉRIVATION FORMELLE
+  ══════════════════════════════════ -->
+<section id="deriv" class="sec fi">
+  <div class="sec-hd">
+    <div class="sec-num">04 — d</div>
+    <h2>Dérivation formelle</h2>
+  </div>
+
+  <div class="def" data-t="Définition">
+    <p>
+      La <strong>dérivée formelle</strong> de \(P = \sum_{k=0}^n a_k X^k\) est
+      \[P' = \sum_{k=1}^n k\, a_k X^{k-1}\]
+      Pour \(K = \mathbb{R}\), cela coïncide avec la dérivée de la fonction polynomiale associée.
+    </p>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>Opérations sur les dérivées</h3>
+      <table class="mtab">
+        <thead><tr><th>Règle</th><th>Formule</th></tr></thead>
+        <tbody>
+          <tr><td>Linéarité</td><td>\((\alpha P + \beta Q)' = \alpha P' + \beta Q'\)</td></tr>
+          <tr><td>Produit</td><td>\((PQ)' = P'Q + PQ'\)</td></tr>
+          <tr><td>Leibniz</td><td>\((PQ)^{(n)} = \sum_{k=0}^n \binom{n}{k} P^{(k)} Q^{(n-k)}\)</td></tr>
+          <tr><td>Puissance</td><td>\((P^n)' = nP^{n-1}P'\)</td></tr>
+        </tbody>
+      </table>
+
+      <div class="thm" data-t="Formule de Taylor polynomiale">
+        <p>
+          Pour tout \(P \in K[X]\) de degré \(\le n\) et tout \(a \in K\) :
+          \[P(X) = \sum_{k=0}^{n} \frac{P^{(k)}(a)}{k!}(X-a)^k\]
+          Il s'agit d'un polynôme fini (la somme s'arrête à \(k = \deg P\)).
+        </p>
+      </div>
+    </div>
+    <div>
+      <h3>Multiplicité et dérivées</h3>
+      <div class="thm" data-t="Théorème — Caractérisation par les dérivées">
+        <p>
+          \(a\) est racine de multiplicité \(\ge m\) de \(P\) si et seulement si :
+          \[P(a) = P'(a) = P''(a) = \cdots = P^{(m-1)}(a) = 0\]
+          \(a\) est racine de multiplicité exactement \(m\) si de plus \(P^{(m)}(a) \neq 0\).
+        </p>
+      </div>
+      <div class="prop" data-t="Corollaire">
+        <p>
+          \(a\) est racine <em>simple</em> de \(P\) ssi \(P(a)=0\) et \(P'(a)\neq 0\).
+          <br>
+          \(a\) est racine <em>double</em> de \(P\) ssi \(P(a)=P'(a)=0\) et \(P''(a)\neq 0\).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool">
+    <div class="tool-hd">Outil — Dérivée formelle et Taylor en a</div>
+    <div class="field-row">
+      <label class="fl">P(X) = <input class="fi" id="dervP" value="X^4 - 4X^3 + 6X^2 - 4X + 1"></label>
+      <label class="fl">a = <input class="fi" id="dervA" value="1" style="width:70px"></label>
+    </div>
+    <button class="btn" onclick="doDeriv()">Dériver P</button>
+    <button class="btn btn-v" onclick="doTaylor()">Taylor en a</button>
+    <button class="btn btn-a" onclick="checkMult()">Multiplicité de a comme racine</button>
+    <div class="res" id="derivRes"><span class="rl">Résultat</span>— résultat ici</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  05 — ARITHMÉTIQUE DANS K[X]
+  ══════════════════════════════════ -->
+<section id="arith" class="sec fi">
+  <div class="sec-hd">
+    <div class="sec-num">05 — e</div>
+    <h2>Arithmétique dans \(K[X]\)</h2>
+  </div>
+
+  <p style="color:var(--text2);margin-bottom:1.5rem">
+    L'arithmétique de \(K[X]\) se développe selon le plan de l'arithmétique de \(\mathbb{Z}\). Les notions sont analogues ; les démonstrations utilisent l'algorithme d'Euclide.
+  </p>
+
+  <div class="tabs">
+    <button class="tbtn act" onclick="arTab('pgcd')">PGCD &amp; Bézout</button>
+    <button class="tbtn" onclick="arTab('ppcm')">PPCM</button>
+    <button class="tbtn" onclick="arTab('premiers')">Premiers entre eux</button>
+  </div>
+
+  <div id="ar-pgcd" class="tpane act">
+    <div class="def" data-t="Définition — PGCD">
+      <p>
+        Tout diviseur commun à \(A\) et \(B\) (dont l'un est non nul) de degré maximal est un <strong>PGCD</strong> de \(A\) et \(B\). Tous les PGCD sont associés ; le PGCD <em>unitaire</em> est noté \(A \wedge B\).
+      </p>
+    </div>
+    <div class="thm" data-t="Algorithme d'Euclide">
+      <p>
+        La suite des restes de la division euclidienne : \(A = BQ_1 + R_1\), \(B = R_1 Q_2 + R_2\), \(\ldots\) se termine en un nombre fini d'étapes au dernier reste non nul qui est un PGCD.
+        <br>
+        L'ensemble des diviseurs communs à \(A\) et \(B\) est l'ensemble des diviseurs d'un de leurs PGCD.
+      </p>
+    </div>
+    <div class="thm" data-t="Théorème de Bézout">
+      <p>
+        Il existe \(U, V \in K[X]\) tels que \(UA + VB = A \wedge B\).
+        On les détermine par l'<strong>algorithme d'Euclide étendu</strong> (remontée).
+      </p>
+    </div>
+  </div>
+
+  <div id="ar-ppcm" class="tpane">
+    <div class="def" data-t="Définition — PPCM">
+      <p>
+        Le <strong>PPCM</strong> de \(A\) et \(B\) (noté \(A \vee B\)) est le multiple commun unitaire de plus bas degré.
+        On a la relation :
+        \[\deg(A \wedge B) + \deg(A \vee B) = \deg A + \deg B\]
+      </p>
+    </div>
+    <div class="prop" data-t="Propriété">
+      <p>
+        Si \(A \wedge B = 1\) (premiers entre eux), alors \(A \vee B\) est associé à \(AB\).
+        En général : \(A \vee B = \dfrac{AB}{A \wedge B}\) (à un scalaire près).
+      </p>
+    </div>
+  </div>
+
+  <div id="ar-premiers" class="tpane">
+    <div class="def" data-t="Définition">
+      <p>\(A\) et \(B\) sont <strong>premiers entre eux</strong> si \(A \wedge B \in K^*\) (i.e. leur PGCD est une constante non nulle).</p>
+    </div>
+    <div class="thm" data-t="Théorème de Bézout (copremiers)">
+      <p>\(A \wedge B = 1 \Leftrightarrow \exists\, U, V \in K[X],\ UA + VB = 1\).</p>
+    </div>
+    <div class="thm" data-t="Lemme de Gauss">
+      <p>Si \(A \mid BC\) et \(A \wedge B = 1\), alors \(A \mid C\).</p>
+    </div>
+    <div class="prop" data-t="Propriété">
+      <p>
+        Deux polynômes de \(\mathbb{C}[X]\) sont premiers entre eux si et seulement s'ils n'ont <strong>aucune racine commune</strong>.
+      </p>
+    </div>
+  </div>
+
+  <div class="tool">
+    <div class="tool-hd">Outil — Algorithme d'Euclide et Bézout dans \(\mathbb{Q}[X]\)</div>
+    <div class="field-row">
+      <label class="fl">A(X) = <input class="fi" id="gcA" value="X^3 - 6X^2 + 11X - 6"></label>
+    </div>
+    <div class="field-row">
+      <label class="fl">B(X) = <input class="fi" id="gcB" value="X^2 - 5X + 6"></label>
+    </div>
+    <button class="btn" onclick="doGCD()">PGCD (Euclide)</button>
+    <button class="btn btn-v" onclick="doBezout()">Relation de Bézout</button>
+    <div class="res" id="gcdRes"><span class="rl">Résultat</span>— PGCD et relation de Bézout</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  06 — POLYNÔMES IRRÉDUCTIBLES
+  ══════════════════════════════════ -->
+<section id="irred" class="sec fi">
+  <div class="sec-hd">
+    <div class="sec-num">06 — f</div>
+    <h2>Polynômes irréductibles de \(\mathbb{C}[X]\) et \(\mathbb{R}[X]\)</h2>
+  </div>
+
+  <div class="two">
+    <div>
+      <div class="def" data-t="Définition — Irréductible">
+        <p>
+          \(P \in K[X]\) est <strong>irréductible</strong> (ou premier) s'il est de degré \(\ge 1\) et n'admet pour diviseurs que les constantes et ses associés.
+        </p>
+      </div>
+
+      <div class="thm" data-t="Théorème de d'Alembert–Gauss">
+        <p>
+          Tout polynôme à coefficients complexes de degré \(\ge 1\) admet au moins une racine dans \(\mathbb{C}\).
+          <br>
+          <em>La démonstration est hors programme.</em>
+        </p>
+      </div>
+
+      <div class="thm" data-t="Irréductibles de ℂ[X]">
+        <p>
+          Les polynômes irréductibles de \(\mathbb{C}[X]\) sont exactement les polynômes de degré \(1\) : \(\lambda(X - a)\), \(\lambda \in \mathbb{C}^*\), \(a \in \mathbb{C}\).
+          <br><br>
+          Tout \(P \in \mathbb{C}[X]\setminus\{0\}\) se factorise de façon unique (à l'ordre et aux constantes près) :
+          \[P = \lambda \prod_{i}(X-r_i)^{m_i}, \quad r_i \in \mathbb{C}, \lambda \in \mathbb{C}^*\]
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <div class="thm" data-t="Irréductibles de ℝ[X]">
+        <p>
+          Les polynômes irréductibles de \(\mathbb{R}[X]\) sont :
+        </p>
+        <ul style="color:var(--text2);margin:.8rem 0 0 1rem;font-size:.93rem">
+          <li>Les polynômes de degré \(1\) : \(X - a\), \(a \in \mathbb{R}\)</li>
+          <li>Les trinômes du second degré à discriminant strictement négatif : \(X^2+bX+c\) avec \(b^2 - 4c < 0\)</li>
+        </ul>
+      </div>
+
+      <div class="prop" data-t="Racines conjuguées">
+        <p>
+          Si \(P \in \mathbb{R}[X]\) et \(z \in \mathbb{C}\) est racine de \(P\) de multiplicité \(m\), alors \(\bar{z}\) est aussi racine de \(P\) de même multiplicité \(m\).
+          <br>
+          Cela justifie la factorisation de \(P \in \mathbb{R}[X]\) en produit de facteurs de degré 1 et 2.
+        </p>
+      </div>
+
+      <details>
+        <summary>Factorisation de \(X^n - 1\) dans \(\mathbb{C}[X]\)</summary>
+        <div>
+          <p>Les racines \(n\)-ièmes de l'unité sont \(\omega_k = e^{2i\pi k/n}\) pour \(k = 0, \ldots, n-1\), donc :
+          \[X^n - 1 = \prod_{k=0}^{n-1}(X - e^{2i\pi k/n})\]
+          <br>
+          Par regroupement des paires de racines conjuguées, on obtient la factorisation sur \(\mathbb{R}[X]\).
+          </p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="cgrid">
+    <div class="card">
+      <div class="card-lbl">Dans ℂ[X]</div>
+      <p>Irréductibles = polynômes de <strong>degré 1</strong>. Tout polynôme se scinde en facteurs linéaires.</p>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Dans ℝ[X]</div>
+      <p>Irréductibles = degré 1 <strong>ou</strong> degré 2 à discriminant négatif. Les racines complexes viennent par paires conjuguées.</p>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Dans ℚ[X]</div>
+      <p>La situation est beaucoup plus complexe. Hors programme MPSI, mais les racines rationnelles se trouvent parmi les diviseurs du terme constant.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  07 — INTERPOLATION DE LAGRANGE
+  ══════════════════════════════════ -->
+<section id="lagrange" class="sec fi">
+  <div class="sec-hd">
+    <div class="sec-num">07 — g</div>
+    <h2>Interpolation de Lagrange</h2>
+  </div>
+
+  <div class="thm" data-t="Théorème d'interpolation de Lagrange">
+    <p>
+      Soient \(x_1, \ldots, x_n\) des éléments <strong>distincts</strong> de \(K\) et \(y_1, \ldots, y_n\) des éléments quelconques de \(K\).
+      Il existe un <strong>unique</strong> polynôme \(P \in K_{n-1}[X]\) (de degré \(\le n-1\)) tel que
+      \[P(x_i) = y_i \quad \text{pour tout } i \in \{1, \ldots, n\}.\]
+    </p>
+  </div>
+
+  <div class="two">
+    <div>
+      <h3>Polynômes de Lagrange</h3>
+      <div class="def" data-t="Définition — Base de Lagrange">
+        <p>
+          Les <strong>polynômes de Lagrange</strong> associés aux nœuds \(x_1, \ldots, x_n\) sont :
+          \[L_i(X) = \prod_{j \neq i} \frac{X - x_j}{x_i - x_j}, \quad i = 1, \ldots, n\]
+          Ils vérifient \(L_i(x_j) = \delta_{i,j}\) et forment une base de \(K_{n-1}[X]\).
+        </p>
+      </div>
+      <div class="prop" data-t="Expression du polynôme interpolateur">
+        <p>\[P = \sum_{i=1}^n y_i\, L_i\]</p>
+      </div>
+      <div class="prop" data-t="Description générale">
+        <p>
+          Les polynômes \(Q\) vérifiant \(Q(x_i) = y_i\) pour tout \(i\) sont exactement les \(P + R\cdot\prod_{i=1}^n(X-x_i)\), \(R \in K[X]\) quelconque.
+        </p>
+      </div>
+    </div>
+    <div>
+      <h3>Lien avec le déterminant de Vandermonde</h3>
+      <div class="violet-box" data-t="Remarque">
+        <p>
+          L'unicité du polynôme interpolateur est liée à l'inversibilité de la <strong>matrice de Vandermonde</strong> :
+          \[V = \begin{pmatrix} 1 & x_1 & x_1^2 & \cdots & x_1^{n-1} \\ 1 & x_2 & x_2^2 & \cdots & x_2^{n-1} \\ \vdots & & & & \vdots \\ 1 & x_n & x_n^2 & \cdots & x_n^{n-1} \end{pmatrix}\]
+          \[\det V = \prod_{1 \le i < j \le n}(x_j - x_i) \neq 0\]
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTIL LAGRANGE -->
+  <div class="tool">
+    <div class="tool-hd">Outil — Interpolation de Lagrange interactive</div>
+    <p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem;">
+      Entrer les nœuds \(x_i\) et valeurs \(y_i\) (séparés par des virgules).
+    </p>
+    <div class="field-row">
+      <label class="fl">x = <input class="fi" id="lagX" value="0, 1, 2, 3" style="width:260px"></label>
+    </div>
+    <div class="field-row">
+      <label class="fl">y = <input class="fi" id="lagY" value="1, 3, 7, 13" style="width:260px"></label>
+    </div>
+    <button class="btn" onclick="doLagrange()">Calculer P(X)</button>
+    <button class="btn btn-a" onclick="doLagrangeGraph()">Tracer</button>
+    <div class="res" id="lagRes"><span class="rl">Polynôme interpolateur</span>— résultat ici</div>
+    <canvas id="lag-canvas" style="width:100%;height:200px;background:var(--bg);border:1px solid var(--line);display:block;margin-top:1rem"></canvas>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  08 — FRACTIONS RATIONNELLES
+  ══════════════════════════════════ -->
+<section id="frac" class="sec fi">
+  <div class="sec-hd">
+    <div class="sec-num">08 — h &amp; i</div>
+    <h2>Fractions rationnelles &amp; Décomposition en éléments simples</h2>
+  </div>
+
+  <div class="two">
+    <div>
+      <div class="def" data-t="Définition — Corps K(X)">
+        <p>
+          Le <strong>corps des fractions rationnelles</strong> \(K(X)\) est le corps des quotients de \(K[X]\).
+          Une fraction rationnelle s'écrit \(F = \dfrac{P}{Q}\) avec \(P, Q \in K[X]\), \(Q \neq 0\).
+          La <strong>construction</strong> de \(K(X)\) est hors programme.
+        </p>
+      </div>
+
+      <h3>Vocabulaire</h3>
+      <table class="mtab">
+        <tbody>
+          <tr><td>Forme irréductible</td><td>\(\dfrac{P}{Q}\) avec \(P \wedge Q = 1\)</td></tr>
+          <tr><td>Degré</td><td>\(\deg P - \deg Q\)</td></tr>
+          <tr><td>Partie entière</td><td>Quotient de la division euclidienne de \(P\) par \(Q\)</td></tr>
+          <tr><td>Zéros</td><td>Racines de \(P\) qui ne sont pas racines de \(Q\)</td></tr>
+          <tr><td>Pôles</td><td>Racines de \(Q\) (en forme irréductible)</td></tr>
+          <tr><td>Multiplicité d'un pôle</td><td>Multiplicité comme racine de \(Q\)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Décomposition en éléments simples</h3>
+      <div class="thm" data-t="Théorème — DES sur ℂ">
+        <p>
+          Toute fraction rationnelle \(F = P/Q\) (en forme irréductible, \(Q = \prod(X-a_i)^{m_i}\)) s'écrit de façon <strong>unique</strong> :
+          \[F = E + \sum_{i}\sum_{k=1}^{m_i} \frac{\lambda_{i,k}}{(X-a_i)^k}\]
+          où \(E\) est la partie entière et \(\lambda_{i,k} \in \mathbb{C}\).
+        </p>
+      </div>
+      <div class="thm" data-t="Théorème — DES sur ℝ">
+        <p>
+          Sur \(\mathbb{R}\), les éléments simples sont du type \(\dfrac{a}{(X-\alpha)^k}\) pour les pôles réels et \(\dfrac{bX+c}{(X^2+pX+q)^k}\) (\(\Delta < 0\)) pour les pôles complexes conjugués.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <h3>Méthodes de calcul des coefficients</h3>
+  <div class="cgrid">
+    <div class="card">
+      <div class="card-lbl">Pôle simple \(a\)</div>
+      <p>
+        Le résidu en \(a\) :
+        \[\lambda_a = \lim_{X \to a}(X-a)F(X)\]
+        Formule : si \(Q = (X-a)\tilde Q\) avec \(\tilde Q(a)\neq 0\), alors \(\lambda_a = \dfrac{P(a)}{\tilde Q(a)}\).
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Pôle multiple d'ordre m</div>
+      <p>
+        Poser \(G(X) = (X-a)^m F(X)\) puis \(\lambda_{m-k} = \dfrac{G^{(k)}(a)}{k!}\) pour \(k = 0, \ldots, m-1\).
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Partie entière</div>
+      <p>
+        Si \(\deg P \ge \deg Q\) : effectuer la division euclidienne de \(P\) par \(Q\). Le quotient est la partie entière.
+      </p>
+    </div>
+    <div class="card">
+      <div class="card-lbl">Identification des coefficients</div>
+      <p>
+        Réduire au même dénominateur et identifier les coefficients des polynômes. Utiliser des valeurs particulières de \(X\) pour simplifier.
+      </p>
+    </div>
+  </div>
+
+  <h3>Applications de la DES</h3>
+  <div class="two">
+    <div>
+      <div class="prop" data-t="Calcul de primitives">
+        <p>
+          Les éléments simples s'intègrent facilement :
+          \[\int \frac{a}{(X-\alpha)^k}\,dX = \begin{cases} a\ln|X-\alpha| & k=1 \\ \dfrac{-a}{(k-1)(X-\alpha)^{k-1}} & k \ge 2 \end{cases}\]
+        </p>
+      </div>
+    </div>
+    <div>
+      <div class="prop" data-t="Dérivées d'ordre k">
+        <p>
+          La DES permet de calculer \(F^{(k)}(x)\) pour tout \(k\), en dérivant terme à terme les éléments simples.
+          <br>
+          Aussi utile pour développer \(F\) en série entière.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <details>
+    <summary>Exemple guidé — DES sur ℝ de \(\dfrac{2X^2 - 1}{(X-1)^2(X+2)}\)</summary>
+    <div>
+      <p>Forme : \(\dfrac{2X^2-1}{(X-1)^2(X+2)} = \dfrac{a}{X-1} + \dfrac{b}{(X-1)^2} + \dfrac{c}{X+2}\)</p>
+      <p style="margin-top:.6rem"><strong>b :</strong> Multiplier par \((X-1)^2\) et prendre \(X=1\) : \(b = \dfrac{2(1)-1}{1+2} = \dfrac{1}{3}\)</p>
+      <p><strong>c :</strong> Multiplier par \((X+2)\) et prendre \(X=-2\) : \(c = \dfrac{2(4)-1}{(-3)^2} = \dfrac{7}{9}\)</p>
+      <p><strong>a :</strong> Prendre \(X=0\) : \(\dfrac{-1}{(-1)^2\cdot 2} = \dfrac{a}{-1} + \dfrac{b}{1} + \dfrac{c}{2}\) donc \(-\dfrac{1}{2} = -a + \dfrac{1}{3} + \dfrac{7}{18}\), soit \(a = \dfrac{1}{3} + \dfrac{7}{18} + \dfrac{1}{2} = \dfrac{6+7+9}{18} = \dfrac{22}{18} = \dfrac{11}{9}\).</p>
+      <p style="margin-top:.6rem">Vérification : \(\dfrac{11}{9} + \dfrac{7}{9} = 2\) (coeff. de \(X^2\) en développant) ✓</p>
+      <p>Donc : \(\dfrac{2X^2-1}{(X-1)^2(X+2)} = \dfrac{11/9}{X-1} + \dfrac{1/3}{(X-1)^2} + \dfrac{7/9}{X+2}\)</p>
+    </div>
+  </details>
+
+  <!-- OUTIL DES -->
+  <div class="tool">
+    <div class="tool-hd">Outil — Décomposition en éléments simples (pôles simples sur ℂ)</div>
+    <p style="color:var(--text2);font-size:.88rem;margin-bottom:1rem;">
+      Entrer la fraction \(P(X)/Q(X)\) avec \(Q\) à racines simples connues.
+    </p>
+    <div class="field-row">
+      <label class="fl">P(X) = <input class="fi" id="desP" value="X + 1"></label>
+    </div>
+    <div class="field-row">
+      <label class="fl">Q(X) = <input class="fi" id="desQ" value="X^2 - 1"></label>
+    </div>
+    <button class="btn" onclick="doDES()">Décomposer P/Q</button>
+    <div class="res" id="desRes"><span class="rl">Décomposition en éléments simples</span>— résultat ici</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+  09 — QCM
+  ══════════════════════════════════ -->
+<section id="qcm" class="sec fi">
+  <div class="sec-hd">
+    <div class="sec-num">09</div>
+    <h2>S'entraîner — QCM</h2>
+  </div>
+
+  <div class="qcm-wrap">
+    <div class="qcm-prog">
+      <span class="qcm-sc" id="qn">Question 1 / 9</span>
+      <div class="qcm-bar-wrap"><div class="qcm-bar" id="qbar" style="width:0%"></div></div>
+      <span class="qcm-sc" id="qpts">Score : 0 / 0</span>
+    </div>
+    <div class="qcm-q" id="qq">Chargement…</div>
+    <div class="qcm-choices" id="qchoices"></div>
+    <div class="qexpl" id="qexpl"></div>
+    <div class="qnav">
+      <button class="btn" onclick="prevQ()">← Précédent</button>
+      <span class="qctr" id="qctr"></span>
+      <button class="btn" onclick="nextQ()">Suivant →</button>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:.8rem">
+    <button class="btn btn-a" onclick="restartQ()">↻ Nouveau tirage (9 questions)</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec fi">
+  <div class="sec-hd">
+    <div class="sec-num">10</div>
+    <h2>Contact &amp; Ressources</h2>
+  </div>
+  <div style="display:flex;gap:2rem;flex-wrap:wrap;align-items:flex-start">
+    <div style="flex:1;min-width:260px">
+      <p style="color:var(--text2);margin-bottom:1.5rem">
+        Cette application couvre la section <em>Polynômes et fractions rationnelles</em> du programme officiel MPSI/MP2I 2021 (pages 19–20).
+      </p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" target="_blank"
+           style="display:flex;flex-direction:column;align-items:center;gap:.5rem;text-decoration:none;background:var(--bg2);border:1px solid var(--line);padding:1.5rem;min-width:140px">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=4caf80&bgcolor=121820&data=https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" alt="QR" width="100">
+          <span style="font-family:var(--mono);font-size:.58rem;color:var(--text3);letter-spacing:.08em;text-align:center">PARENTS · 15 MIN</span>
+        </a>
+        <a href="https://forms.gle/JEVVRr9GfTMru5mM8" target="_blank"
+           style="display:flex;flex-direction:column;align-items:center;gap:.5rem;text-decoration:none;background:var(--bg2);border:1px solid var(--line);padding:1.5rem;min-width:140px">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=e0a840&bgcolor=121820&data=https://forms.gle/JEVVRr9GfTMru5mM8" alt="QR" width="100">
+          <span style="font-family:var(--mono);font-size:.58rem;color:var(--text3);letter-spacing:.08em;text-align:center">FORMULAIRE</span>
+        </a>
+      </div>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <h3>Série MPSI/MP2I — Toutes les sections</h3>
+      <div style="display:flex;flex-direction:column;gap:.45rem;margin-top:.6rem">
+        <a href="https://lgsp.github.io/01-logic-claude/" target="_blank" style="color:var(--text3);text-decoration:none;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;transition:color .2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text3)'">01 · Raisonnement &amp; Logique</a>
+        <a href="https://lgsp.github.io/02-algebra-claude/" target="_blank" style="color:var(--text3);text-decoration:none;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;transition:color .2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text3)'">02 · Calcul algébrique</a>
+        <a href="https://lgsp.github.io/03-complex-claude/" target="_blank" style="color:var(--text3);text-decoration:none;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;transition:color .2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text3)'">03 · Nombres complexes</a>
+        <a href="https://lgsp.github.io/04-calculus-claude/" target="_blank" style="color:var(--text3);text-decoration:none;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;transition:color .2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text3)'">04 · Techniques fondamentales</a>
+        <a href="https://lgsp.github.io/05-real-numbers-claude/" target="_blank" style="color:var(--text3);text-decoration:none;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;transition:color .2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text3)'">05 · Nombres réels &amp; suites</a>
+        <a href="https://lgsp.github.io/06-fonctions-claude/" target="_blank" style="color:var(--text3);text-decoration:none;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;transition:color .2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text3)'">06 · Fonctions d'une variable réelle</a>
+        <a href="https://lgsp.github.io/07-arithmetic-claude/" target="_blank" style="color:var(--text3);text-decoration:none;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;transition:color .2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text3)'">07 · Arithmétique dans ℤ</a>
+        <a href="https://lgsp.github.io/s1-08-struct-claude/" target="_blank" style="color:var(--text3);text-decoration:none;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;transition:color .2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text3)'">08 · Structures algébriques</a>
+        <a href="https://lgsp.github.io/s1-09-matrices-claude/" target="_blank" style="color:var(--text3);text-decoration:none;font-family:var(--mono);font-size:.65rem;letter-spacing:.08em;transition:color .2s" onmouseover="this.style.color='var(--green)'" onmouseout="this.style.color='var(--text3)'">09 · Calcul matriciel</a>
+        <span style="color:var(--green);font-family:var(--mono);font-size:.65rem;letter-spacing:.08em">10 · Polynômes &amp; fractions rationnelles ← vous êtes ici</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="ft-brand">
+    <strong>MPSI · MP2I</strong> — Section 10 · Polynômes &amp; Fractions rationnelles<br>
+    Programme officiel · Ministère de l'Enseignement supérieur · 2021
+  </div>
+  <div class="ft-links">
+    <a href="https://prepas.org/ups.php?document=69" target="_blank">Programme officiel ↗</a>
+    <a href="#anneau">K[X]</a>
+    <a href="#racines">Racines</a>
+    <a href="#irred">Irréductibles</a>
+    <a href="#frac">Fractions rat.</a>
+    <a href="#qcm">QCM</a>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT
+     ════════════════════════════════════════════ -->
+<script src="script.js"></script>
+</body>
+</html>
